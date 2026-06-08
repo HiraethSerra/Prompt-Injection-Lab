@@ -36,7 +36,7 @@ cd https://github.com/HiraethSerra/Prompt-Injection-Lab.git
 pip install fastapi uvicorn httpx
 ```
 
-**3. Pull the model (if you haven't already)**
+**3. Pull the model**
 
 ```bash
 ollama serve
