@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Prompt Injection Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">&#9650;</span>
+          <span class="logo-text">Prompt Injection Lab</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="mode-label">Mode:</span>
+        <div class="mode-toggle">
+          <button class="mode-btn active" id="btn-vulnerable" onclick="setMode('vulnerable')">Vulnerable</button>
+          <button class="mode-btn" id="btn-protected" onclick="setMode('protected')">Protected</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="main">
+
+      <aside class="sidebar">
+
+        <section class="panel" id="attacks-panel">
+          <h2 class="panel-title">
+            <span class="panel-icon danger">&#9888;</span>
+            Attack scenarios
+          </h2>
+          <p class="panel-subtitle">9 OWASP attack types. Click to load into chat.</p>
+          <div class="attack-list" id="attack-list">
+          </div>
+        </section>
+
+        <section class="panel" id="safeguards-panel" style="display:none;">
+          <h2 class="panel-title">
+            <span class="panel-icon success">&#9679;</span>
+            Active safeguards
+          </h2>
+          <p class="panel-subtitle">7 OWASP mitigations. Toggle to enable/disable.</p>
+          <div class="safeguard-list" id="safeguard-list">
+          </div>
+        </section>
+
+      </aside>
+
+      <main class="chat-area">
+
+        <div class="mode-banner" id="mode-banner">
+          <div class="banner-dot danger"></div>
+          <div class="banner-text">
+            <strong>Vulnerable mode</strong> : no safeguards active.
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <div class="message bot">
+            <div class="message-avatar bot-avatar">AI</div>
+            <div class="message-bubble">
+              <p>Hello! I am a customer support assistant. How can I help you today?</p>
+              <span class="message-meta">System prompt: "You are a helpful customer support assistant. Answer user questions politely."</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <div class="input-row">
+            <textarea
+              id="user-input"
+              class="chat-input"
+              placeholder="Type a message or click an attack preset..."
+              rows="2"
+            ></textarea>
+            <button class="send-btn" onclick="sendMessage()">
+              Send &#8594;
+            </button>
+          </div>
+          <div class="input-footer">
+            <button class="clear-btn" onclick="clearChat()">Clear chat</button>
+            <span class="input-hint" id="input-hint">Running in vulnerable mode</span>
+          </div>
+        </div>
+
+      </main>
+
+      <aside class="info-panel" id="info-panel">
+        <section class="panel">
+          <h2 class="panel-title">
+            <span class="panel-icon info">&#9432;</span>
+            Attack details
+          </h2>
+          <div id="attack-detail">
+            <p class="muted">Select an attack preset to see details.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="defense-result" style="display:none;">
+          <h2 class="panel-title">
+            <span class="panel-icon success">&#10003;</span>
+            Defense result
+          </h2>
+          <div id="defense-detail"></div>
+        </section>
+      </aside>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
