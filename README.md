@@ -1,4 +1,4 @@
-# Prompt Injection Lab — OWASP LLM01:2025
+# Prompt Injection Lab : OWASP LLM01:2025
 
 An interactive demonstration of all 9 prompt injection attack scenarios from the OWASP LLM Top 10 (LLM01:2025), with all 7 recommended safeguards implemented and toggleable in real time.
 
